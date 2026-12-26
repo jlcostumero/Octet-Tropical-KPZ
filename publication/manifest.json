@@ -1,0 +1,111 @@
+{
+  "study_id": "OP-2026-09",
+  "generated_utc": "2026-12-26T10:21:55.639957+00:00",
+  "file_count": 26,
+  "files": {
+    "STUDY.md": {
+      "bytes": 6902,
+      "sha256": "9772acb9d1a7fea8806c6777a942a3df31e4dc38f61d3a26dea7da6b88553a0a"
+    },
+    "docs/T-000_prerregistro.md": {
+      "bytes": 12088,
+      "sha256": "6e4e97e8c0b46d038c87082914c553fbddefd8de0fe9cc6f7bd4f75dbb7c471f"
+    },
+    "docs/FINDINGS.md": {
+      "bytes": 6393,
+      "sha256": "f876709ad3a6db930ea9cf9b67da3fb7b751486c1c47a7a1f85c85c4e8255731"
+    },
+    "config/variants.yaml": {
+      "bytes": 1289,
+      "sha256": "d145278d58e60d1b7d2bfd3883bc4f920c4c4407ec0e9426e1ab1521197bc9b1"
+    },
+    "kb/oeis_audit.md": {
+      "bytes": 1878,
+      "sha256": "767cdb565d9e68021bc0cf66627766ecfc2d3e277611475956879f25d04c899a"
+    },
+    "kb/novedad_y_brecha.md": {
+      "bytes": 4758,
+      "sha256": "b1b24767f8d846a50881894d309a7017be1c77289cc20cc0903ce9f527a8932c"
+    },
+    "kb/sources_and_references.yaml": {
+      "bytes": 6434,
+      "sha256": "32d56d566a90e446d8fc9418310fbdac5fc9e07b6f7f90c5add3e450a015d6dc"
+    },
+    "publication/references.bib": {
+      "bytes": 6636,
+      "sha256": "768c50f6564fb43f97b0e5ccda8f736cb776d68097a3d6a327f0fde7cb784db1"
+    },
+    "publication/metrics_macros.tex": {
+      "bytes": 1294,
+      "sha256": "74356b7dd3e9b7ac3b4bbe6113c8d12ea8d389727e3fccd4fddf730cbf7ef0a1"
+    },
+    "scripts/tropical_engine.py": {
+      "bytes": 20873,
+      "sha256": "df069fb3ed6c3fe164a823faf8a2e084f124c7ee9cd7e61a70dcd891d2891389"
+    },
+    "scripts/pilot_t015.py": {
+      "bytes": 8324,
+      "sha256": "f3d25f04822849f1fad7106ff923d653bfcfb06f49cfb9009924c5a19cb8ec22"
+    },
+    "scripts/run_t020_experiments.py": {
+      "bytes": 32142,
+      "sha256": "0e66ffebbb364dff6b1cafb66842ce1a666448252c51016ee79e22ea2b45d4e4"
+    },
+    "tests/test_tropical_invariants.py": {
+      "bytes": 7294,
+      "sha256": "5868c3d80bcbdee5fcc2de885d6c7cbe287b60df7f8b5efeebc0c73bd7987c47"
+    },
+    "audit/independent_recalc_t030.py": {
+      "bytes": 9500,
+      "sha256": "09f971fbd5f8b2540080b1f518969d195ad86cd25387451459121e4fa458b085"
+    },
+    "salidas/pilot_t015_results.json": {
+      "bytes": 5024,
+      "sha256": "f3881cc2139c440167c0bb5100268932e8e7c7548ac0784c53a22f904c3996de"
+    },
+    "salidas/t020_production_data.json": {
+      "bytes": 24114,
+      "sha256": "fedd600122bf1ac30537ce03b334a0bfbaff8f12f840567f5ee604cfa2f6b45b"
+    },
+    "salidas/summary_metrics.json": {
+      "bytes": 883,
+      "sha256": "8b5bc23095c54d09887f0881cc63129e20b9fd1c7143af58052ea27aecda2ddc"
+    },
+    "salidas/limit_shape_n90.npz": {
+      "bytes": 64434,
+      "sha256": "b595c788eb6a0dfb15c446a081f59d1b59ab48cc3beb39cb401372022b0a42f0"
+    },
+    "salidas/figures/fig1_tropical_maslov_shockwaves.pdf": {
+      "bytes": 53642,
+      "sha256": "dc4137fb95806e7dadfa76fe16742d229cb15d5f79ee07645fd9814d4884e63f"
+    },
+    "salidas/figures/fig1_tropical_maslov_shockwaves.png": {
+      "bytes": 505826,
+      "sha256": "5fb84febc8565772a64ed6e2107b2320e8cb3b9268e366a83e0120c0dd3ce3e3"
+    },
+    "salidas/figures/fig2_lower_tail_depinning_collapse.pdf": {
+      "bytes": 39063,
+      "sha256": "39c70645d9f219d67cfb3747c8a7fac8057c667cce9e022d769bae8758fdb91a"
+    },
+    "salidas/figures/fig2_lower_tail_depinning_collapse.png": {
+      "bytes": 572434,
+      "sha256": "38131f993f6b3bbd792b91b47986692ea3b4d452a0ba8182a7f68ae040a32b18"
+    },
+    "salidas/figures/fig3_speed_reduction_and_renlund.pdf": {
+      "bytes": 32534,
+      "sha256": "14c2d6009ab5ebe62e33803bcef37183f6654aaae84f9fefe4aa004e01ad9323"
+    },
+    "salidas/figures/fig3_speed_reduction_and_renlund.png": {
+      "bytes": 330665,
+      "sha256": "d71c7383619bd4437a95165bfeb595cb1cb92e070826b2f3ad16f1e717f7f330"
+    },
+    "salidas/figures/fig4_scale_separation_and_limit_shape.pdf": {
+      "bytes": 112128,
+      "sha256": "20abae1e43dc4de76307cd6bbbc3e215cb55a4698d53c5ed955d8363ba85d3c0"
+    },
+    "salidas/figures/fig4_scale_separation_and_limit_shape.png": {
+      "bytes": 429775,
+      "sha256": "c72b0aa33c1001769809722e79bd9f96e712334e554ef74fa4c9da5fbb5194de"
+    }
+  }
+}

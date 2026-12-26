@@ -1,0 +1,222 @@
+study_id: OP-2026-09
+verified_via: CrossRef+DataCite live via 127.0.0.1:8888
+references:
+- key: costumero2026_op01
+  pillar: cluster_parent
+  doi: 10.5281/zenodo.25465861
+  title: Critical Phase Transition, Franel Asymptotics, and Exact Lucas Modular Fractals
+    of a Deformed 3D Pascal Pyramid
+  authors:
+  - Jose Luis Costumero Burgos
+  venue: Zenodo
+  year: 2026
+  entry_type: misc
+- key: auffinger2017_fpp
+  pillar: fpp_foundations
+  doi: 10.1090/ulect/068
+  title: 50 Years of First-Passage Percolation
+  authors:
+  - Auffinger, Antonio
+  - Damron, Michael
+  - Hanson, Jack
+  venue: University Lecture Series
+  year: 2017
+  entry_type: book
+- key: kesten1986_fpp
+  pillar: fpp_foundations
+  doi: 10.1007/BFb0074919
+  title: Aspects of first passage percolation
+  authors:
+  - Kesten, Harry
+  venue: Lecture Notes in Mathematics
+  year: 1986
+  entry_type: incollection
+- key: vandenberg1993_fpp
+  pillar: fpp_foundations
+  doi: 10.1214/aoap/1177005507
+  title: Inequalities for the Time Constant in First-Passage Percolation
+  authors:
+  - van den Berg, J.
+  - Kesten, H.
+  venue: The Annals of Applied Probability
+  year: 1993
+  entry_type: article
+- key: durrett1981_richardson
+  pillar: fpp_foundations
+  doi: 10.1214/aop/1176994460
+  title: The Shape of the Limit Set in Richardson's Growth Model
+  authors:
+  - Durrett, Richard
+  - Liggett, Thomas M.
+  venue: The Annals of Probability
+  year: 1981
+  entry_type: article
+- key: martin2004_limiting
+  pillar: fpp_foundations
+  doi: 10.1214/009117904000000838
+  title: Limiting shape for directed percolation models
+  authors:
+  - Martin, James B.
+  venue: The Annals of Probability
+  year: 2004
+  entry_type: article
+- key: marchand2002_strict
+  pillar: fpp_foundations
+  doi: 10.1214/aoap/1031863179
+  title: Strict inequalities for the time constant in first passage percolation
+  authors:
+  - Marchand, R.
+  venue: The Annals of Applied Probability
+  year: 2002
+  entry_type: article
+- key: jacquet2025_strict
+  pillar: fpp_foundations
+  doi: 10.1214/25-ecp729
+  title: Strict inequality between the time constants of first-passage percolation
+    and directed first-passage percolation
+  authors:
+  - Jacquet, Antonin
+  venue: Electronic Communications in Probability
+  year: 2025
+  entry_type: article
+- key: basdevant2022_bernoulli
+  pillar: fpp_perturbations
+  doi: 10.1214/22-AAP1795
+  title: First-order behavior of the time constant in Bernoulli first-passage percolation
+  authors:
+  - Basdevant, Anne-Laure
+  - Gouéré, Jean-Baptiste
+  - Théret, Marie
+  venue: The Annals of Applied Probability
+  year: 2022
+  entry_type: article
+- key: renlund2010_ladder
+  pillar: fpp_ladders
+  doi: 10.1017/S0963548310000052
+  title: First-Passage Percolation with Exponential Times on a Ladder
+  authors:
+  - RENLUND, HENRIK
+  venue: Combinatorics, Probability and Computing
+  year: 2010
+  entry_type: article
+- key: renlund2011_hetero
+  pillar: fpp_ladders
+  doi: 10.48550/arXiv.1102.4744
+  title: First-passage percolation on ladder-like graphs with heterogeneous exponential
+    times
+  authors:
+  - Renlund, Henrik
+  venue: arXiv
+  year: 2011
+  entry_type: misc
+- key: schlemm2009_width2
+  pillar: fpp_ladders
+  doi: 10.1214/ecp.v14-1493
+  title: First-passage percolation on width-two stretches with exponential link weights
+  authors:
+  - Schlemm, Eckhard
+  venue: Electronic Communications in Probability
+  year: 2009
+  entry_type: article
+- key: ahlberg2015_1d
+  pillar: fpp_ladders
+  doi: 10.1239/aap/1427814587
+  title: Asymptotics of First-Passage Percolation on One-Dimensional Graphs
+  authors:
+  - Ahlberg, Daniel
+  venue: Advances in Applied Probability
+  year: 2015
+  entry_type: article
+- key: kpz1986_growth
+  pillar: kpz_2p1d
+  doi: 10.1103/PhysRevLett.56.889
+  title: Dynamic Scaling of Growing Interfaces
+  authors:
+  - Kardar, Mehran
+  - Parisi, Giorgio
+  - Zhang, Yi-Cheng
+  venue: Physical Review Letters
+  year: 1986
+  entry_type: article
+- key: kim1989_rsos
+  pillar: kpz_2p1d
+  doi: 10.1103/PhysRevLett.62.2289
+  title: Growth in a restricted solid-on-solid model
+  authors:
+  - Kim, Jin Min
+  - Kosterlitz, J. M.
+  venue: Physical Review Letters
+  year: 1989
+  entry_type: article
+- key: marinari2000_kpz
+  pillar: kpz_2p1d
+  doi: 10.1088/0305-4470/33/46/303
+  title: Critical exponents of the KPZ equation via multi-surface coding numerical
+    simulations
+  authors:
+  - Marinari, Enzo
+  - Pagnani, Andrea
+  - Parisi, Giorgio
+  venue: 'Journal of Physics A: Mathematical and General'
+  year: 2000
+  entry_type: article
+- key: alves2014_kpz
+  pillar: kpz_2p1d
+  doi: 10.1103/PhysRevE.90.020103
+  title: Universality of fluctuations in the Kardar-Parisi-Zhang class in high dimensions
+    and its upper critical dimension
+  authors:
+  - Alves, S. G.
+  - Oliveira, T. J.
+  - Ferreira, S. C.
+  venue: Physical Review E
+  year: 2014
+  entry_type: article
+- key: halpinhealy2015_kpz
+  pillar: kpz_2p1d
+  doi: 10.1007/s10955-015-1282-1
+  title: A KPZ Cocktail-Shaken, not Stirred...
+  authors:
+  - Halpin-Healy, Timothy
+  - Takeuchi, Kazumasa A.
+  venue: Journal of Statistical Physics
+  year: 2015
+  entry_type: article
+- key: alexander2009_pinning
+  pillar: polymer_pinning
+  doi: 10.1007/s00220-009-0882-5
+  title: Quenched and Annealed Critical Points in Polymer Pinning Models
+  authors:
+  - Alexander, Kenneth S.
+  - Zygouras, Nikos
+  venue: Communications in Mathematical Physics
+  year: 2009
+  entry_type: article
+- key: lacoin2010_pinning
+  pillar: polymer_pinning
+  doi: 10.1214/ecp.v15-1572
+  title: The Martingale approach to disorder irrelevance for pinning models
+  authors:
+  - Lacoin, Hubert
+  venue: Electronic Communications in Probability
+  year: 2010
+  entry_type: article
+- key: litvinov2007_maslov
+  pillar: tropical_geometry
+  doi: 10.1007/s10958-007-0450-5
+  title: 'Maslov dequantization, idempotent and tropical mathematics: A brief introduction'
+  authors:
+  - Litvinov, G. L.
+  venue: Journal of Mathematical Sciences
+  year: 2007
+  entry_type: article
+- key: maclagan2015_tropical
+  pillar: tropical_geometry
+  doi: 10.1090/gsm/161
+  title: Introduction to Tropical Geometry
+  authors:
+  - Maclagan, Diane
+  - Sturmfels, Bernd
+  venue: Graduate Studies in Mathematics
+  year: 2015
+  entry_type: book

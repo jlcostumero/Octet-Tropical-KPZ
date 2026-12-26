@@ -1,0 +1,422 @@
+% ============================================================================
+% OP-2026-09 --- Lower-Tail Depinning Scaling, Tropical Shockwaves (c_c = 3),
+% and (2+1)D Directed First-Passage Percolation on the Octet Truss
+% Author: José Luis Costumero Burgos (ORCID: 0009-0009-6913-6954)
+% Compilation: Tectonic 0.17.0
+% ============================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=2.1cm,bottom=2.1cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[sort&compress,numbers]{natbib}
+\usepackage{xurl}
+\usepackage{placeins}
+\usepackage[colorlinks=true,
+            linkcolor=MidnightBlue,
+            citecolor=MidnightBlue,
+            urlcolor=MidnightBlue,
+            pdfauthor={José Luis Costumero Burgos},
+            pdftitle={Lower-Tail Depinning Scaling, Tropical Shockwaves (c_c = 3), and (2+1)D Directed First-Passage Percolation on the Octet Truss}]{hyperref}
+\usepackage{cleveref}
+
+% Mathematical theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% SSOT: algorithmically generated strictly alphabetical macros from summary_metrics.json
+\input{metrics_macros.tex}
+
+% --- HEADERS & FOOTERS ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\small \textit{Preprint Working Paper $\cdot$ Probability \& Mathematical Physics}}
+\fancyhead[R]{\small \textbf{OP-2026-09} $\cdot$ \today}
+\fancyfoot[L]{\small \textit{J.\ L.\ Costumero Burgos $\cdot$ Lower-Tail Depinning in $(2+1)$D Directed FPP}}
+\fancyfoot[R]{\small Page \thepage}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{3.5pt}
+\emergencystretch 3em
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+% --- METADATA HEADER ---
+\begin{flushleft}
+{\footnotesize \textbf{WORKING PAPER SERIES $\cdot$ OCTET-PASCAL RESEARCH CLUSTER} $\cdot$ \textbf{OP-2026-09}} \\
+{\footnotesize Date: \today{} $\cdot$ Release v1.0.0 $\cdot$ License: \href{https://creativecommons.org/licenses/by/4.0/}{CC-BY-4.0}}
+\end{flushleft}
+\vspace{0.5em}
+\hrule height 1.2pt
+\vspace{0.9em}
+
+% --- TITLE & AUTHOR ---
+\begin{center}
+{\LARGE \textbf{Lower-Tail Depinning Scaling, Tropical Shockwaves ($c_c = 3$), and $(2+1)$D Directed First-Passage Percolation on the Octet Truss}}\\[0.7em]
+{\normalsize \textbf{José Luis Costumero Burgos}\footnote{Independent Researcher, Madrid, Spain. ORCID: \href{https://orcid.org/0009-0009-6913-6954}{0009-0009-6913-6954}. All exact arithmetic engines, batched Monte Carlo scripts, unit tests, datasets, and SHA-256 manifests are openly archived at \url{https://github.com/jlcostumero/Octet-Tropical-KPZ}.}}\\[0.3em]
+{\small \textit{Independent Mathematical Research $\cdot$ Madrid, Spain}}\\[0.2em]
+{\small \today}
+\end{center}
+\vspace{0.7em}
+
+% --- STRUCTURED ABSTRACT ---
+\begin{center}
+\begin{minipage}{0.94\textwidth}
+\small
+\noindent\textbf{Abstract.}
+We study $(2+1)$D directed first-passage percolation (FPP) and its deterministic $(\min,+)$ tropical limit on the directed three-dimensional Octet Truss $\mathbb{Z}_{\ge 0}^3$, where each interior vertex receives three unit-cost tetrahedral edges $(1,0,0), (0,1,0), (0,0,1)$ and one octahedral diagonal shortcut $(1,1,1)$ of tunable cost $c$. In the deterministic tropical limit, $c_c = 3$ is an exact threshold at which the subdifferential $\partial\mu_c(1,1,1)$ bifurcates into an equilateral $2$-simplex and the diagonal geodesic count collapses from $(3m)!/(m!)^3$ (OEIS \texttt{A006480}) through $V_{-1}(m,m,m)$ (OEIS \texttt{A081798}) to the unique central spine $|\Gamma_{c<3}^*(m,m,m)| = 1$. In the disordered regime---with i.i.d.\ tetrahedral weights $\eta \ge 0$ having lower tail $\mathbb{P}(\eta \le u) \asymp u^\gamma$ ($\gamma \in (0,\infty]$) and octahedral weights $\omega = c X$ ($\mathbb{E}[X]=1$, $\operatorname{Var}(X)=\sigma_X^2 > 0$)---we prove via an edge-disjoint $K$-block decomposition that exact spine survival obeys the exponential upper bound $P_{\mathrm{spine}}(m,c) \le C\exp(-\kappa\, c^{2\gamma/(\gamma+2)} m)$ for all $m \ge 1$ and $0 < c \le c_0$, ruling out permanent spine pinning at any fixed $c > 0$ for \emph{every} distribution of $\eta$ and yielding the non-analytic time-constant reduction $c - \mu(c;1,1,1) \ge \kappa'\, c^{2(\gamma+1)/(\gamma+2)}$. As an independent solvable analogy at $\gamma = 1$, an Airy--Olver turning-point expansion of Renlund's exact Bessel formula on the undirected $2$-rail exponential ladder yields the same $c^{4/3}$ exponent with prefactor $3^{1/3}\Gamma(2/3)/(2\Gamma(1/3)) \approx \ValRenlundAiryPrefactor$. Reproducible Monte Carlo ensembles ($R = \ValRCollapse$, $M \le \ValMMax$, $B = 2000$ bootstrap resamples) across four lower-tail families ($\gamma \in \{1/2, 1, 2, \infty\}$) exhibit master-curve collapse in $u_\gamma = c\,m^{1/2+1/\gamma}$ and the strict ordering $\hat{\theta}_{\mathrm{emp}} = \ValThetaHalfEmp$, $\ValThetaOneEmp$, $\ValThetaTwoEmp$, $\ValThetaInfEmp$ versus $\theta(\gamma) = 2\gamma/(\gamma+2) \in \{0.400, 0.667, 1.000, 2.000\}$, while three of the four $95\%$ bootstrap intervals at $M \le \ValMMax$ slightly exclude the asymptotic point values, leaving finite-size or logarithmic corrections open. Finally, our diagnostic scans at $M = \ValMTransition$ show that exact spine survival vanishes while transverse wandering $\Delta_\perp$ remains $O(1)$, whereas the pure tetrahedral baseline still lies in a pre-asymptotic regime ($\chi_{\mathrm{eff}} = \ValChiEffExpInf$).
+\vspace{0.5em}
+
+\noindent\textbf{Keywords:} First-passage percolation; lower-tail scaling; directed polymers; tropical semiring; Maslov dequantization; $(2+1)$D KPZ universality; Octet Truss. \\
+\noindent\textbf{MSC 2020:} 60K35, 82B43, 14T15, 05A15.
+\end{minipage}
+\end{center}
+\vspace{0.6em}
+\hrule height 0.6pt
+\vspace{0.8em}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+The directed three-dimensional Octet Truss on $\mathbb{Z}_{\ge 0}^3$ augments the standard directed cubic lattice---generated by the three tetrahedral basis steps $e_1=(1,0,0)$, $e_2=(0,1,0)$, and $e_3=(0,0,1)$---with a homogeneous bulk family of octahedral diagonal steps $e_{\mathrm{oct}} = (1,1,1)$. In the parent study of this research program~\cite{costumero2026_op01}, the scalar generating function $G_\alpha(x,y,z) = (1 - (x+y+z) + \alpha xyz)^{-1}$ over $(\mathbb{Z},+,\times)$ was analyzed around its critical threshold $\alpha_c = 4$. Replacing standard arithmetic $(+,\times)$ by the idempotent tropical semiring $(\min,+)$~\cite{litvinov2007_maslov,maclagan2015_tropical} maps path enumeration into directed shortest-path optimization---that is, $(2+1)$D directed first-passage percolation (FPP)~\cite{kesten1986_fpp,martin2004_limiting,auffinger2017_fpp} where the octahedral step acts as a bulk diagonal shortcut of tunable cost $c$.
+
+Classical FPP theory establishes subadditive existence and strict inequalities for time constants~\cite{kesten1986_fpp,vandenberg1993_fpp,marchand2002_strict,jacquet2025_strict} as well as limit-shape boundary regularity~\cite{durrett1981_richardson,martin2004_limiting}. In particular, Martin~\cite{martin2004_limiting} analyzed directed percolation limit shapes $g(1,a)$ near coordinate axes where the endpoint $(n, \lfloor an\rfloor)$ geometrically forces $\lfloor an\rfloor$ transverse jumps, making the boundary correction universal ($\propto \sqrt{a}$) and insensitive to the lower tail of the edge-weight distribution. Separately, Basdevant, Gouéré, and Théret~\cite{basdevant2022_bernoulli} derived first-order perturbations $\mu_\varepsilon(z) = \|z\|_1 - C(z)\varepsilon^{1/d_1(z)}$ for Bernoulli $(1-\varepsilon, \varepsilon)$ weights perturbing a deterministic unit baseline, while width-$2$ ladder models with exponential weights have been solved via Markov chains and recursive distributional equations~\cite{schlemm2009_width2,renlund2010_ladder,renlund2011_hetero,ahlberg2015_1d}. On the statistical-physics side, directed polymers in $(2+1)$D belong to the $(2+1)$D Kardar--Parisi--Zhang (KPZ) universality class~\cite{kpz1986_growth,kim1989_rsos,marinari2000_kpz,alves2014_kpz,halpinhealy2015_kpz} with asymptotic exponents $\chi_{(2+1)\mathrm{D}} \approx 0.241$ and $\xi_{(2+1)\mathrm{D}} \approx 0.621$, whereas polymer pinning on a single inhomogeneous defect line breaks translation invariance and exhibits a genuine thermodynamic pinning transition~\cite{alexander2009_pinning,lacoin2010_pinning}.
+
+The homogeneous Octet Truss poses a structurally different question. Because every interior cube contains an octahedral shortcut $(1,1,1)$ that preserves the transverse fiber coordinates $(i-j, j-k)$, the bulk lattice decomposes into parallel one-dimensional octahedral fibers coupled by tetrahedral steps. When octahedral weights $\omega = c X$ are small ($c \ll \mu_\infty$) and random ($\sigma_X^2 = \operatorname{Var}(X) > 0$), a geodesic from $(0,0,0)$ to $(m,m,m)$ faces a competition between longitudinal $O(c\sqrt{m})$ fluctuations along parallel fibers and the extreme-value cost of selecting three transverse tetrahedral steps to switch fibers and return. The central question of this paper is: \emph{how does the lower-tail exponent $\gamma \in (0,\infty]$ of the tetrahedral weights, $\mathbb{P}(\eta \le u) \asymp u^\gamma$ as $u \to 0^+$, govern the characteristic length scale $m_*(c;\gamma)$ at which the optimal geodesic depins from the central spine, the resulting time-constant reduction $c - \mu(c;1,1,1)$, and the separation from the macroscopic $(2+1)$D roughening scale $m_{\mathrm{KPZ}}$?}
+
+Throughout this paper, we maintain a strict epistemological distinction between analytically proved statements (\textbf{Proposition}, \textbf{Lemma}, \textbf{Theorem}, \textbf{Corollary}), reproducible finite-horizon numerical measurements, and falsifiable empirical conjectures (\textbf{Conjecture}). Our main contributions are:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Exact deterministic tropical baseline (Section~\ref{sec:tropical}):} A concise exact characterization in arbitrary-precision rational arithmetic of the $c_c = 3$ threshold, compatible Hopf--Lax infimal convolution, Wulff subdifferential bifurcation, geodesic degeneracy collapse (`A006480` $\to$ `A081798` $\to$ `1`), and Maslov dequantization of the positive Boltzmann sector.
+  \item \textbf{Rigorous lower-tail depinning theorem and solvable ladder analogy (Section~\ref{sec:theory}):} Using an edge-disjoint $K$-block decomposition (Theorem~\ref{thm:depinning}), we prove $P_{\mathrm{spine}}(m,c) \le C\exp(-\kappa\, c^{2\gamma/(\gamma+2)} m)$ for all $m \ge 1$ and $0 < c \le c_0$ (including a universal $c^{-2}$ bound valid for \emph{every} distribution of $\eta$, ruling out permanent pinning at any fixed $c > 0$) and the non-analytic speed reduction $c - \mu(c;1,1,1) \ge \kappa'\, c^{2(\gamma+1)/(\gamma+2)}$ (Corollary~\ref{cor:speed}). We further resolve Footnote~2 of Renlund~\cite{renlund2011_hetero} via Airy--Olver asymptotics, exhibiting the same $c^{4/3}$ exponent on an undirected $2$-rail exponential ladder (Proposition~\ref{prop:renlund}).
+  \item \textbf{Four-tail computational validation and wandering diagnostics (Section~\ref{sec:experiments}):} Reproducible CPU Monte Carlo ensembles ($R = \ValRCollapse$, $M \le \ValMMax$, bootstrap $B = 2000$) show master-curve collapse in $u_\gamma = c\,m^{1/2+1/\gamma}$ and the strict ordering of $\hat{\theta}_{\mathrm{emp}}(\gamma)$ across $\gamma \in \{1/2, 1, 2, \infty\}$ (with small finite-horizon offsets explicitly reported), and document that exact spine loss occurs while transverse wandering $\Delta_\perp$ is still $O(1)$.
+\end{enumerate}
+
+% ============================================================================
+\section{Deterministic Tropical Baseline and Maslov Dequantization}
+\label{sec:tropical}
+
+Let $\mathbb{Z}_{\ge 0}^3$ carry directed tetrahedral edges $e_1=(1,0,0)$, $e_2=(0,1,0)$, $e_3=(0,0,1)$ of unit cost and octahedral diagonal shortcuts $e_{\mathrm{oct}} = (1,1,1)$ of cost $c \in \mathbb{R}$. The deterministic $(\min,+)$ arrival time $T_c(i,j,k)$ satisfies
+\begin{equation}
+  T_c(i,j,k) = \min\Big(T_c(i-1,j,k)+1,\; T_c(i,j-1,k)+1,\; T_c(i,j,k-1)+1,\; T_c(i-1,j-1,k-1)+c\Big),
+  \label{eq:det_rec}
+\end{equation}
+with $T_c(0,0,0)=0$ and $T_c = +\infty$ whenever any coordinate is negative. Because the directed lattice is acyclic, \eqref{eq:det_rec} is well-defined for all $c \in \mathbb{R}$. Let $\Gamma_c^*(i,j,k)$ denote the set of directed paths from $(0,0,0)$ to $(i,j,k)$ attaining $T_c(i,j,k)$.
+
+\begin{proposition}[Exact $c_c = 3$ Threshold, Hopf--Lax Formula, and Degeneracy Collapse]
+\label{prop:tropical_base}
+For every $(i,j,k) \in \mathbb{Z}_{\ge 0}^3$ and every $c \in \mathbb{R}$:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+  \item \textbf{Fundamental kernel:} $T_c(i,j,k) = (i+j+k) - \max(0, 3-c)\min(i,j,k)$.
+  \item \textbf{Compatible Hopf--Lax representation:} If boundary data $\psi$ on $\partial\mathbb{Z}_{\ge 0}^3 = \{ijk = 0\}$ satisfy the $1$-Lipschitz compatibility condition $\psi(\mathbf{b}+e_a) \le \psi(\mathbf{b})+1$ along all boundary edges, then the unique solution of \eqref{eq:det_rec} with $T_c|_{\partial\mathbb{Z}_{\ge 0}^3} = \psi$ is given by the infimal convolution
+  \begin{equation}
+    T_c(i,j,k) = \min_{\mathbf{b} \in \partial\mathbb{Z}_{\ge 0}^3,\; \mathbf{b} \le (i,j,k)} \Big\{\psi(\mathbf{b}) + T_c^{\mathrm{fund}}(i-b_1, j-b_2, k-b_3)\Big\}.
+  \end{equation}
+  \item \textbf{Wulff subdifferential bifurcation:} The asymptotic time constant $\mu_c(\mathbf{v}) = x+y+z - \max(0,3-c)\min(x,y,z)$ on $\mathbb{R}_{\ge 0}^3$ is convex and $1$-homogeneous. Its subdifferential at the diagonal direction bifurcates at $c_c = 3$ from the singleton $\partial\mu_c(1,1,1) = \{(1,1,1)\}$ ($c \ge 3$) to the equilateral $2$-simplex
+  \begin{equation}
+    \mathcal{W}_c = \operatorname{conv}\big\{(c-2, 1, 1),\; (1, c-2, 1),\; (1, 1, c-2)\big\} \subset \{p_1 + p_2 + p_3 = c\} \qquad (c < 3),
+  \end{equation}
+  generating three planar gradient-discontinuity shock loci $i = j \le k$, $j = k \le i$, and $k = i \le j$.
+  \item \textbf{Exact geodesic degeneracy collapse:} Along the diagonal $(m,m,m)$,
+  \begin{equation}
+    |\Gamma_c^*(m,m,m)| =
+    \begin{cases}
+      \dfrac{(3m)!}{(m!)^3} \quad (\text{OEIS \texttt{A006480}}), & c > 3, \\[6pt]
+      V_{-1}(m,m,m) = \displaystyle\sum_{r=0}^m \frac{(3m-2r)!}{((m-r)!)^3\, r!} \quad (\text{OEIS \texttt{A081798}}), & c = 3, \\[6pt]
+      1 \quad (\text{unique central spine } \gamma_{\mathrm{spine}} = ((s,s,s))_{s=0}^m), & c < 3.
+    \end{cases}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Every directed path from $(0,0,0)$ to $(i,j,k)$ using $r \in \{0, \dots, \min(i,j,k)\}$ octahedral steps uses $(i-r)+(j-r)+(k-r) = (i+j+k)-3r$ tetrahedral steps, hence has total cost $(i+j+k) + (c-3)r$. Minimizing linearly over $r$ yields $r^* = 0$ ($c > 3$), all $r \in [0,\min(i,j,k)]$ ($c=3$), and $r^* = \min(i,j,k)$ ($c < 3$), proving (i) and (iv) since the number of paths with $r$ octahedral steps is the $4$-nomial coefficient $(i+j+k-2r)!/[(i-r)!(j-r)!(k-r)!r!]$ (whose diagonal sum at $c=3$ is $V_{-1}(m,m,m)$, OEIS \texttt{A081798}: $1, 7, 115, 2371, 54091, \dots$, with layer sum $S_{-1}(n)$, OEIS \texttt{A052541}). Writing $-(3-c)\min(x,y,z) = \max((c-3)x, (c-3)y, (c-3)z)$ gives $\mu_c(\mathbf{v}) = \max_{\mathbf{p} \in \mathcal{W}_c} \langle \mathbf{p}, \mathbf{v}\rangle$, proving (iii). Part (ii) follows by induction on $i+j+k$ since $1$-Lipschitz compatibility ensures that boundary evaluations match the infimum over boundary predecessors.
+\end{proof}
+
+To connect \eqref{eq:det_rec} with the rational generating series of~\cite{costumero2026_op01} without sign-cancellation obstruction, one must restrict to the \emph{positive} Boltzmann sector $\alpha = -e^{-c/\varepsilon} < 0$, $\gamma_{\mathrm{rec}} = e^{-1/\varepsilon}$:
+\begin{equation}
+  G_\varepsilon^{(+)}(x,y,z) = \frac{1}{1 - e^{-1/\varepsilon}(x+y+z) - e^{-c/\varepsilon}xyz} = \sum_{i,j,k \ge 0} Z_\varepsilon(i,j,k)\, x^i y^j z^k.
+\end{equation}
+
+\begin{proposition}[Maslov Dequantization and Viscous Shock Rounding]
+\label{prop:maslov}
+For every $(i,j,k) \in \mathbb{Z}_{\ge 0}^3$ with $n = i+j+k \ge 1$ and every $\varepsilon > 0$, the finite-temperature free energy $f_\varepsilon(i,j,k) := -\frac{\varepsilon}{n}\ln Z_\varepsilon(i,j,k)$ satisfies the uniform non-asymptotic bound
+\begin{equation}
+  \left|f_\varepsilon(i,j,k) - \frac{T_c(i,j,k)}{n}\right| \le \varepsilon \ln 4.
+\end{equation}
+Moreover, along any interior ray $(nx, ny, nz)$ ($x+y+z=1$, $x,y,z>0$), the asymptotic free energy is smooth ($C^\infty$) and governed by the unique saddle-point shortcut density $\rho_\varepsilon^* \in (0, \min(x,y,z))$ solving
+\begin{equation}
+  \frac{(x-\rho)(y-\rho)(z-\rho)}{\rho\,(1-2\rho)^2} = e^{(c-3)/\varepsilon},
+  \label{eq:saddle}
+\end{equation}
+which rounds the tropical shock planes over an internal boundary layer of width $O(\varepsilon/(3-c))$.
+\end{proposition}
+
+\begin{proof}
+Since each vertex has in-degree at most $4$, there are at most $4^n$ directed paths of layer length $n$, and every path has weight at least $T_c(i,j,k)$, while at least one path attains $T_c(i,j,k)$. Hence $e^{-T_c/\varepsilon} \le Z_\varepsilon(i,j,k) \le 4^n e^{-T_c/\varepsilon}$; taking $-\frac{\varepsilon}{n}\ln(\cdot)$ gives $0 \le T_c/n - f_\varepsilon \le \varepsilon\ln 4$. Applying Stirling's formula to $Z_\varepsilon(nx,ny,nz) = \sum_r N(nx,ny,nz; r) e^{-[n+(c-3)r]/\varepsilon}$ and setting $\partial_\rho [1+(c-3)\rho - \varepsilon s(\rho)] = 0$ yields \eqref{eq:saddle} (verified symbolically with \texttt{SymPy}).
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_tropical_maslov_shockwaves.pdf}
+  \caption{Deterministic tropical baseline on layer $n = 60$. \textbf{Left:} Crystalline shockwave wedges at $c = 1.5 < c_c = 3$ with the three gradient-discontinuity medians (dashed red) meeting at the central diagonal. \textbf{Center:} Critical flat simplex $T_3(i,j,k)/n \equiv 1$ at $c = c_c = 3$. \textbf{Right:} Exact Maslov free-energy cross-sections $f_\varepsilon$ along $k = n/3$ illustrating viscous rounding of the $c=1.5$ shock cusp as $\varepsilon > 0$ increases.}
+  \label{fig:tropical}
+\end{figure}
+
+Figure~\ref{fig:tropical} displays the exact tropical shockwaves at $c=1.5$, the flat critical simplex at $c=3$, and the Maslov viscous rounding profile. All deterministic identities in Propositions~\ref{prop:tropical_base} and~\ref{prop:maslov} are verified to zero error in exact \texttt{int}/\texttt{Fraction} arithmetic.
+
+% ============================================================================
+\section{Analytical Results: Lower-Tail Depinning and Time-Constant Reduction}
+\label{sec:theory}
+
+We now pass to the disordered $(2+1)$D directed FPP model on $\mathbb{Z}_{\ge 0}^3$. Assign independent random traversal weights $\eta^{(a)}_{i,j,k} \ge 0$ ($a \in \{1,2,3\}$) to the three incoming tetrahedral edges and $\omega_{i,j,k} = c\, X_{i,j,k} \ge 0$ ($c > 0$) to the incoming octahedral shortcut at each interior vertex $(i,j,k)$:
+\begin{equation}
+  T(i,j,k) = \min\Big(T(i-1,j,k)+\eta^{(1)}_{i,j,k},\; T(i,j-1,k)+\eta^{(2)}_{i,j,k},\; T(i,j,k-1)+\eta^{(3)}_{i,j,k},\; T(i-1,j-1,k-1)+\omega_{i,j,k}\Big),
+  \label{eq:stoch_rec}
+\end{equation}
+with $T(0,0,0)=0$ and missing boundary edges set to $+\infty$. We normalize $\mathbb{E}[\eta] = 1$, $\mathbb{E}[X] = 1$, and assume $\operatorname{Var}(X) = \sigma_X^2 \in (0,\infty)$. Because the lattice is translation-invariant and subadditive, Kingman's subadditive ergodic theorem yields the deterministic convex, $1$-homogeneous time constant $\mu(c; \mathbf{v}) = \lim_{m\to\infty} m^{-1} T(\lfloor m\mathbf{v}\rfloor)$ a.s.\ and in $L^1$~\cite{kesten1986_fpp,martin2004_limiting,auffinger2017_fpp}. Let $\gamma^*(m)$ be an optimal geodesic from $(0,0,0)$ to $(m,m,m)$ and define the exact spine survival probability
+\begin{equation}
+  P_{\mathrm{spine}}(m, c) := \mathbb{P}\big(\gamma^*(m) = \gamma_{\mathrm{spine}}\big), \qquad \gamma_{\mathrm{spine}} := \big((s,s,s)\big)_{s=0}^m.
+\end{equation}
+
+\begin{lemma}[Octahedral Fiber Invariance and Step Conservation]
+\label{lem:fiber}
+The octahedral step $(1,1,1)$ leaves the transverse fiber coordinates $(i-j, j-k)$ invariant. Every directed path $\gamma$ from $(0,0,0)$ to $(m,m,m)$ using $n_{\mathrm{oct}}(\gamma)$ octahedral steps and $n_{\mathrm{tet}}(\gamma)$ tetrahedral steps satisfies
+\begin{equation}
+  n_{\mathrm{tet}}(\gamma) = 3\big(m - n_{\mathrm{oct}}(\gamma)\big).
+\end{equation}
+In particular, $\gamma \neq \gamma_{\mathrm{spine}}$ if and only if $n_{\mathrm{tet}}(\gamma) \ge 3$, containing at least one step in each coordinate direction $e_1, e_2, e_3$.
+\end{lemma}
+
+\begin{proof}
+Summing step vectors along $\gamma$ gives $n_{\mathrm{oct}}(1,1,1) + (n_1, n_2, n_3) = (m,m,m)$, where $n_a \ge 0$ is the number of $e_a$-steps. Thus $n_1 = n_2 = n_3 = m - n_{\mathrm{oct}}$, so $n_{\mathrm{tet}} = n_1+n_2+n_3 = 3(m-n_{\mathrm{oct}})$. If $\gamma \neq \gamma_{\mathrm{spine}}$, then $n_{\mathrm{oct}} \le m-1$, hence $n_1, n_2, n_3 \ge 1$ and $n_{\mathrm{tet}} \ge 3$.
+\end{proof}
+
+Lemma~\ref{lem:fiber} shows that escaping the central fiber $(0,0)$ and returning to $(m,m,m)$ requires at least three tetrahedral steps---one each of $e_1, e_2, e_3$---which need \emph{not} be taken consecutively: the path may step onto the adjacent fiber $(1,0)$ at $s_1$, switch to $(1,1)$ at $s_2$, and return to $(0,0)$ at $s_3$ with $0 \le s_1 < s_2 < s_3 < m$. Optimizing $s_1, s_2, s_3$ independently over three disjoint thirds of a block of length $B$ yields the exact lower-tail dependence of depinning.
+
+\begin{theorem}[Exponential Depinning Upper Bound via $K$-Block Decomposition]
+\label{thm:depinning}
+Assume $\mathbb{E}[X]=1$, $\operatorname{Var}(X)=\sigma_X^2 \in (0,\infty)$, and consider any real-valued tetrahedral weight law $\eta \ge 0$:
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=1pt]
+  \item \emph{Power-law lower tail ($\gamma \in (0,\infty)$):} there exist $A > 0$ and $u_0 > 0$ such that $\mathbb{P}(\eta \le u) \ge A u^\gamma$ for all $u \in (0, u_0]$;
+  \item \emph{Arbitrary distribution ($\gamma = \infty$):} no lower-tail assumption is required; let $M_0 < \infty$ be any median of $\eta$, so that $\mathbb{P}(\eta \le M_0) \ge 1/2$.
+\end{enumerate}
+Define the tail-dependent scaling variable
+\begin{equation}
+  u_\gamma(c, m) := c \, m^{\frac{1}{2} + \frac{1}{\gamma}} \quad (\gamma < \infty), \qquad u_\infty(c, m) := c \, m^{1/2},
+  \label{eq:u_gamma}
+\end{equation}
+and the depinning exponent $\theta(\gamma) := \frac{2\gamma}{\gamma+2}$ ($\theta(\infty) := 2$). Then there exist constants $c_0 > 0$, $C > 1$, and $\kappa > 0$ (depending only on the distributions of $\eta$ and $X$) such that for all $0 < c \le c_0$ and all $m \ge 1$,
+\begin{equation}
+  P_{\mathrm{spine}}(m, c) \le C \exp\!\left(-\kappa \, c^{\theta(\gamma)} m\right) = C \exp\!\left(-\kappa \, u_\gamma(c, m)^{\theta(\gamma)}\right).
+  \label{eq:depin_bound}
+\end{equation}
+In particular, by part~(b), \emph{for every distribution of $\eta$ and every fixed $c > 0$}, permanent spine pinning is impossible: $\lim_{m\to\infty} P_{\mathrm{spine}}(m, c) = 0$.
+\end{theorem}
+
+\begin{proof}
+Fix a block length $B \ge 3$ and partition the diagonal segment $[0,m]$ into $K = \lfloor m/B \rfloor$ consecutive diagonal sub-cubes $\mathcal{Q}_b = [bB, (b+1)B]^3$ ($b = 0, \dots, K-1$). Because $\mathcal{Q}_b$ and $\mathcal{Q}_{b'}$ ($b \neq b'$) intersect at most at a single corner vertex and share no directed edges, the $K$ sub-cubes are stochastically independent. If $\gamma^*(m) = \gamma_{\mathrm{spine}}$, then on every sub-cube $\mathcal{Q}_b$, the spine segment $\gamma_{\mathrm{spine}, b}$ must be optimal within $\mathcal{Q}_b$.
+
+Consider a single sub-cube shifted to $[0, B]^3$ and divide $\{0, \dots, B-1\}$ into three disjoint intervals $I_1 = [0, L)$, $I_2 = [L, 2L)$, $I_3 = [2L, 3L)$ of length $L = \lfloor B/3 \rfloor \ge 1$. Select the three minimum-cost tetrahedral switch positions:
+\begin{align*}
+  s_1^* &:= \arg\min_{s \in I_1} \eta^{(1)}(s+1, s, s), \qquad
+  s_2^* := \arg\min_{s \in I_2} \eta^{(2)}(s+1, s+1, s), \\
+  s_3^* &:= \arg\min_{s \in I_3} \eta^{(3)}(s+1, s+1, s+1),
+\end{align*}
+and denote their weights by $\eta_1^*, \eta_2^*, \eta_3^*$. Form the detour path $\gamma_b$ that follows $\gamma_{\mathrm{spine}}$ from $(0,0,0)$ to $(s_1^*, s_1^*, s_1^*)$, steps via $e_1$ to $(s_1^*+1, s_1^*, s_1^*)$, runs along the parallel fiber $(1,0)$ to $(s_2^*+1, s_2^*, s_2^*)$, steps via $e_2$ to $(s_2^*+1, s_2^*+1, s_2^*)$, runs along the fiber $(1,1)$ to $(s_3^*+1, s_3^*+1, s_3^*)$, steps via $e_3$ back to $(s_3^*+1, s_3^*+1, s_3^*+1)$, and finishes along $\gamma_{\mathrm{spine}}$ to $(B,B,B)$.
+
+Let $D := s_3^* - s_1^* \in [L+1, 3L]$. The shared spine prefixes and suffixes cancel identically, leaving
+\begin{equation}
+  T(\gamma_{\mathrm{spine}, b}) - T(\gamma_b) = c\left(X_{s_1^*+1} + \sum_{t=1}^{D} \big(X_{\mathrm{spine}, t} - X_{\mathrm{detour}, t}\big)\right) - (\eta_1^* + \eta_2^* + \eta_3^*).
+  \label{eq:block_diff}
+\end{equation}
+Crucially, $(s_1^*, s_2^*, s_3^*)$ depend exclusively on the $\eta$-field and are therefore independent of all octahedral weights $X$. Conditioned on $\eta$, the $2D+1$ random variables in \eqref{eq:block_diff} are i.i.d.\ with mean $1$ and variance $\sigma_X^2 > 0$, so $\sum_{t=1}^{D}(X_{\mathrm{spine}, t} - X_{\mathrm{detour}, t})$ has mean $0$ and variance $2\sigma_X^2 D$. By the Central Limit Theorem, as $D \to \infty$,
+\[
+  \mathbb{P}\!\left(\sum_{t=1}^{D} \big(X_{\mathrm{spine}, t} - X_{\mathrm{detour}, t}\big) \ge \sigma_X \sqrt{D} \,\middle|\, \eta\right) \longrightarrow \mathbb{P}\!\left(Z \ge \frac{1}{\sqrt{2}}\right) \approx 0.2398 > \frac{1}{5},
+\]
+where $Z \sim \mathcal{N}(0,1)$. Hence there exists an integer $D_0 \ge 1$ such that for all $D \ge D_0$,
+\begin{equation}
+  \mathbb{P}\!\left(\sum_{t=1}^{D} \big(X_{\mathrm{spine}, t} - X_{\mathrm{detour}, t}\big) \ge \sigma_X \sqrt{D} \,\middle|\, \eta\right) \ge \frac{1}{5}.
+  \label{eq:clt_onefifth}
+\end{equation}
+For the $\eta$-term, in case~(a) set $u_L := (A L)^{-1/\gamma}$; for $L \ge L_0 := \lceil A^{-1} u_0^{-\gamma}\rceil$, we have $u_L \le u_0$ and $\mathbb{P}(\eta_r^* \le u_L) = 1 - (1 - \mathbb{P}(\eta \le u_L))^L \ge 1 - e^{-1}$ independently for $r=1,2,3$, so $\mathbb{P}(\eta_1^* + \eta_2^* + \eta_3^* \le 3 (A L)^{-1/\gamma}) \ge (1 - e^{-1})^3 > 1/4 > 1/8$. In case~(b), since $M_0$ is a median of $\eta$, even a single fixed candidate position per interval gives $\mathbb{P}(\eta_1^* + \eta_2^* + \eta_3^* \le 3 M_0) \ge (1/2)^3 = 1/8$.
+
+Choose $L(c) := \max\!\left(D_0, L_0, \left\lceil \big(\frac{6}{\sigma_X A^{1/\gamma} c}\big)^{\theta(\gamma)} \right\rceil\right)$ in case~(a) (and $L(c) := \max\!\big(D_0, \lceil (6 M_0 / (\sigma_X c))^2 \rceil\big)$ in case~(b)), and set $B(c) := 3 L(c)$. Then $\sigma_X c \sqrt{D} > \sigma_X c \sqrt{L(c)} \ge 6 (A L(c))^{-1/\gamma}$ (or $6 M_0$), so on every block $\mathcal{Q}_b$,
+\begin{equation}
+  \mathbb{P}\big(T(\gamma_b) < T(\gamma_{\mathrm{spine}, b})\big) \ge p_0 := \frac{1}{5} \cdot \frac{1}{8} = \frac{1}{40} > 0,
+\end{equation}
+with a gain of at least $\frac{1}{2}\sigma_X c \sqrt{L(c)}$ whenever the event occurs. By independence across the $K = \lfloor m / B(c) \rfloor \ge \frac{m}{B(c)} - 1$ blocks,
+\begin{equation}
+  P_{\mathrm{spine}}(m, c) \le (1 - p_0)^K \le (1 - p_0)^{-1} \exp\!\left(-\frac{|\ln(1 - p_0)|}{B(c)}\, m\right).
+\end{equation}
+Setting $C := (1 - p_0)^{-1} = \frac{40}{39} > 1$ and choosing $c_0 > 0$ so that the scaling term dominates $D_0, L_0$ gives $B(c) \le C_1 c^{-\theta(\gamma)}$ for all $0 < c \le c_0$, establishing \eqref{eq:depin_bound} with $\kappa := |\ln(1-p_0)|/C_1 > 0$ for every $m \ge 1$ (note that for $m < B(c)$, $C e^{-\kappa c^{\theta(\gamma)} m} \ge 1 \ge P_{\mathrm{spine}}(m,c)$ holds automatically). For any fixed $c > c_0$, taking $B = 3\max(D_0, L_0)$ still yields $K \asymp m \to \infty$, proving $\lim_{m\to\infty} P_{\mathrm{spine}}(m, c) = 0$.
+\end{proof}
+
+\begin{corollary}[Non-Analytic Time-Constant Reduction]
+\label{cor:speed}
+Under the hypotheses of Theorem~\ref{thm:depinning}, there exist $c_0 > 0$ and $\kappa' > 0$ such that for all $0 < c \le c_0$,
+\begin{equation}
+  c - \mu(c; 1,1,1) \ge \kappa' \, c^{\frac{2(\gamma+1)}{\gamma+2}},
+  \label{eq:speed_cor}
+\end{equation}
+where $\frac{2(\gamma+1)}{\gamma+2} = \frac{6}{5}, \frac{4}{3}, \frac{3}{2}, 2$ for $\gamma = \frac{1}{2}, 1, 2, \infty$, respectively.
+\end{corollary}
+
+\begin{proof}
+Concatenating $\min(\gamma_{\mathrm{spine}, b}, \gamma_b)$ across the $K = \lfloor m / B(c) \rfloor$ blocks of Theorem~\ref{thm:depinning} gives a valid directed path from $(0,0,0)$ to $(m,m,m)$ whose expected cost is at most $c m - K p_0 \cdot \frac{1}{2}\sigma_X c \sqrt{L(c)}$. Dividing by $m$ and letting $m \to \infty$ yields $c - \mu(c; 1,1,1) \ge \frac{p_0 \sigma_X c \sqrt{L(c)}}{2 B(c)} \asymp \frac{c}{\sqrt{B(c)}} \asymp c \cdot c^{\theta(\gamma)/2} = c^{\frac{2(\gamma+1)}{\gamma+2}}$.
+\end{proof}
+
+As an independent solvable analogy at $\gamma = 1$ on a simpler graph, we examine Renlund's exact solution~\cite{renlund2011_hetero} for FPP on the undirected $2$-rail ladder $\mathbb{N}\times\{0,1\}$ with $\operatorname{Exp}(1)$ horizontal rails and $\operatorname{Exp}(\lambda)$ vertical rungs (mean $1/\lambda$, corresponding under rescaling by $c = \lambda$ to a $2$-fiber exponential medium):
+\begin{equation}
+  \pi_0(\lambda) = \frac{(2\lambda^2 + 4\lambda + 1) J_{2 + 2/\lambda}(2/\lambda) - (\lambda + 1) J_{3 + 2/\lambda}(2/\lambda)}{(2\lambda^2 + 8\lambda + 5) J_{2 + 2/\lambda}(2/\lambda) - (\lambda + 3) J_{3 + 2/\lambda}(2/\lambda)}.
+  \label{eq:renlund_pi0}
+\end{equation}
+In Footnote~2 of~\cite{renlund2011_hetero}, Renlund noted that \eqref{eq:renlund_pi0} resisted numerical evaluation as $\lambda \to 0^+$ and appeared visually not to approach $0$ smoothly. Applying Olver's Airy turning-point expansion resolves this behavior explicitly.
+
+\begin{proposition}[Airy--Olver Asymptotics of Renlund's Heterogeneous Ladder]
+\label{prop:renlund}
+As $\lambda \to 0^+$, the stationary probability \eqref{eq:renlund_pi0} satisfies
+\begin{equation}
+  \pi_0(\lambda) = \frac{3^{1/3}\Gamma(2/3)}{2\,\Gamma(1/3)}\,\lambda^{1/3} + O(\lambda^{2/3}) \approx \ValRenlundAiryPrefactor\,\lambda^{1/3}.
+  \label{eq:renlund_airy}
+\end{equation}
+In our normalization ($\mu_{\mathrm{ladder}}(c) = c / (1 + \pi_0(c))$), this yields $c - \mu_{\mathrm{ladder}}(c) = \ValRenlundAiryPrefactor\, c^{4/3} + O(c^{5/3})$, matching the $\gamma = 1$ exponent of Corollary~\ref{cor:speed}.
+\end{proposition}
+
+\begin{proof}
+Set $\nu = 2/\lambda \to \infty$. At the turning point where order equals argument, $J_{\nu+k}(\nu)$ obeys the Airy expansion $J_{\nu+k}(\nu) = J_\nu(\nu) - k\,\frac{2^{2/3}}{3^{1/3}\Gamma(1/3)}\nu^{-2/3} + O(\nu^{-1})$ with $J_\nu(\nu) = \frac{2^{1/3}}{3^{2/3}\Gamma(2/3)}\nu^{-1/3} + O(\nu^{-1})$. Consequently,
+\[
+  1 - \frac{J_{\nu+3}(\nu)}{J_{\nu+2}(\nu)} = \frac{\Gamma(2/3)}{\Gamma(1/3)}\left(\frac{6}{\nu}\right)^{1/3} + O(\nu^{-2/3}) = \frac{3^{1/3}\Gamma(2/3)}{\Gamma(1/3)}\,\lambda^{1/3} + O(\lambda^{2/3}).
+\]
+Substituting $r = J_{\nu+3}(\nu)/J_{\nu+2}(\nu) = 1 - C\lambda^{1/3} + O(\lambda^{2/3})$ into \eqref{eq:renlund_pi0} gives numerator $1 - r + O(\lambda) = C\lambda^{1/3} + O(\lambda^{2/3})$ and denominator $5 - 3r + O(\lambda) = 2 + O(\lambda^{1/3})$, whence $\pi_0(\lambda) = \frac{C}{2}\lambda^{1/3} + O(\lambda^{2/3})$, which is \eqref{eq:renlund_airy}.
+\end{proof}
+
+The infinite vertical slope of $\lambda^{1/3}$ at $\lambda = 0$ immediately explains why Figure~3 of~\cite{renlund2011_hetero} appeared to hover near $\mathcal{V} \approx 1.2$ for small $\lambda$.
+
+% ============================================================================
+\section{Computational Methodology and Experimental Results}
+\label{sec:experiments}
+
+\subsection{Exact and Batched Vectorized Engines}
+Deterministic tropical surfaces, Hopf--Lax convolutions, and diagonal geodesic counts are computed in exact Python \texttt{int}/\texttt{Fraction} arithmetic (\texttt{scripts/tropical\_engine.py}), cross-checked against the cluster's shared recurrence engine~\cite{costumero2026_op01}. For stochastic $(2+1)$D directed FPP, causality restricts the past of $(M,M,M)$ to the cube $[0,M]^3$ ($4.5\times$ smaller than the full simplex $i+j+k \le 3M$). We advance a $4$-layer sliding window over $n = i+j+k \in \{1,\dots,3M\}$ in vectorized \texttt{numpy.float64} batches using in-place \texttt{np.minimum} for spine-survival sweeps (`spine\_only`, tracking exact diagonal optimality $O(BM)$) and compact \texttt{uint8} parent pointers for full geodesic backtracking ($\phi_{\mathrm{oct}}$, transverse RMS wandering $\Delta_\perp(m)$, and exact Lemma~\ref{lem:fiber} verification). All unit tests pass $7/7$ (\texttt{unittest}/\texttt{pytest} dual-compatible), and an independent zero-shared-code nested-loop scalar FPP implementation (\texttt{audit/independent\_recalc\_t030.py}, fresh seed, $M=32, R=150$) reproduces the production $P_{\mathrm{spine}}$ estimates within $z = 1.604$ ($\operatorname{Exp}(1)$) and $z = 0.948$ ($\operatorname{Uniform}[0.5,1.5]$).
+
+We evaluate four lower-tail families all normalized to $\mathbb{E}[\eta] = 1$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Weibull ($\gamma = 1/2$):} $\eta = \frac{1}{2} E^2$, $E \sim \operatorname{Exp}(1)$, $X \sim \operatorname{Exp}(1)$ ($\theta = 2/5 = 0.400$).
+  \item \textbf{Exponential ($\gamma = 1$):} $\eta \sim \operatorname{Exp}(1)$, $X \sim \operatorname{Exp}(1)$ ($\theta = 2/3 \approx 0.667$).
+  \item \textbf{Rayleigh ($\gamma = 2$):} $\eta = \frac{2}{\sqrt{\pi}}\sqrt{E}$, $E \sim \operatorname{Exp}(1)$, $X \sim \operatorname{Exp}(1)$ ($\theta = 1.000$).
+  \item \textbf{Gapped Uniform ($\gamma = \infty$):} $\eta, X \sim \operatorname{Uniform}[0.5, 1.5]$, $\eta_{\min} = 0.5$ ($\theta = 2.000$).
+\end{itemize}
+
+\subsection{Master-Curve Collapse and Empirical $\theta(\gamma)$ Hierarchy}
+For each tail family, we run $R = \ValRCollapse$ independent realizations up to $M = \ValMMax$ across five values of $c$ and $15$ checkpoints $m \in [6, \ValMMax]$. Defining $m_*(c;\gamma)$ by log-linear interpolation of $P_{\mathrm{spine}}(m_*, c) = 0.5$, we fit the empirical depinning exponent $\hat{\theta}_{\mathrm{emp}}(\gamma) = -d\ln m_* / d\ln c$ with $B = 2000$ non-parametric bootstrap resamples over realizations.
+
+\begin{table}[hbt]
+  \centering
+  \caption{Empirical depinning exponent $\hat{\theta}_{\mathrm{emp}}(\gamma)$ ($R = \ValRCollapse$, $M \le \ValMMax$, $B = 2000$ bootstrap 95\% CI) versus theoretical prediction $\theta(\gamma) = 2\gamma/(\gamma+2)$ from Theorem~\ref{thm:depinning}.}
+  \label{tab:theta_hierarchy}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Lower-tail family ($\mathbb{E}[\eta]=1$) & Tail index $\gamma$ & Scaling variable $u_\gamma$ & $\theta_{\mathrm{theory}} = \frac{2\gamma}{\gamma+2}$ & $\hat{\theta}_{\mathrm{emp}}$ [95\% bootstrap CI] \\
+    \midrule
+    Weibull ($\frac{1}{2}E^2$) & $1/2$ & $c\,m^{5/2}$ & $0.4000$ & $\ValThetaHalfEmp\ [\ValThetaHalfLo,\; \ValThetaHalfHi]$ \\
+    Exponential ($\operatorname{Exp}(1)$) & $1$ & $c\,m^{3/2}$ & $0.6667$ & $\ValThetaOneEmp\ [\ValThetaOneLo,\; \ValThetaOneHi]$ \\
+    Rayleigh ($\frac{2}{\sqrt{\pi}}\sqrt{E}$) & $2$ & $c\,m^{1}$ & $1.0000$ & $\ValThetaTwoEmp\ [\ValThetaTwoLo,\; \ValThetaTwoHi]$ \\
+    Uniform$[0.5, 1.5]$ (hard gap) & $\infty$ & $c\,m^{1/2}$ & $2.0000$ & $\ValThetaInfEmp\ [\ValThetaInfLo,\; \ValThetaInfHi]$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig2_lower_tail_depinning_collapse.pdf}
+  \caption{Master-curve collapse of exact spine survival $P_{\mathrm{spine}}(m, c)$ versus the tail-dependent scaling variable $u_\gamma = c\,m^{1/2+1/\gamma}$ across all four lower-tail families ($R = \ValRCollapse$, five $c$ values and $15$ checkpoints $m \in [6,\ValMMax]$ per panel). Empirical slopes $\hat{\theta}_{\mathrm{emp}}$ and $95\%$ bootstrap CIs are shown in each panel title.}
+  \label{fig:collapse}
+\end{figure}
+
+Table~\ref{tab:theta_hierarchy} and Figure~\ref{fig:collapse} show clean master-curve collapse across all four families and the strict ordering $\ValThetaHalfEmp < \ValThetaOneEmp < \ValThetaTwoEmp < \ValThetaInfEmp$. For Rayleigh ($\gamma = 2$), the $95\%$ CI $[\ValThetaTwoLo, \ValThetaTwoHi]$ contains $1.0000$ directly, whereas for the other three families ($\gamma = 1/2, 1, \infty$) the $95\%$ bootstrap intervals at $M \le \ValMMax$ lie slightly outside the asymptotic point values $\theta(\gamma)$. While finite-horizon mechanisms are plausible---such as the $O(m^{-1})$ order-statistic barrier $3(0.5 + O(m^{-1}))$ in $\operatorname{Uniform}[0.5,1.5]$ and subleading $O(m^{-1/2})$ terms in Weibull tails---they are not proved here, and subtle logarithmic corrections cannot be ruled out at $M \le \ValMMax$. Because Theorem~\ref{thm:depinning} establishes only the exponential upper bound on $P_{\mathrm{spine}}$, we record the matching scaling tightness as a falsifiable conjecture:
+
+\begin{conjecture}[Tightness of the Lower-Tail Depinning Scale]
+\label{conj:tightness}
+For every $\gamma \in (0,\infty]$ under the hypotheses of Theorem~\ref{thm:depinning} together with a matching upper bound $\mathbb{P}(\eta \le u) \le B u^\gamma$ on $(0, u_0]$ (or $\eta \ge \eta_{\min} > 0$ for $\gamma=\infty$), the characteristic spine-loss length $m_*(c;\gamma) := \inf\{m \ge 1 : P_{\mathrm{spine}}(m, c) \le 1/2\}$ satisfies $m_*(c;\gamma) = c^{-\theta(\gamma) + o(1)}$ as $c \to 0^+$.
+\end{conjecture}
+
+\subsection{Shortcut Transition, Speed Reduction, and Renlund Cross-Check}
+Figure~\ref{fig:speed} summarizes the disorder-smeared shortcut utilization $\phi_{\mathrm{oct}}(c)$, the non-analytic speed reduction $c - \mu(c;1,1,1)$ ($M = \ValMTransition$, $R = \ValRTransition$), and the independent Airy--Olver convergence of Renlund's Bessel formula~\eqref{eq:renlund_pi0}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_speed_reduction_and_renlund.pdf}
+  \caption{\textbf{Left:} Disorder-smeared octahedral shortcut fraction $\phi_{\mathrm{oct}}(c)$ ($M = \ValMTransition, R = \ValRTransition$) for $\operatorname{Exp}(1)$ vs.\ $\operatorname{Uniform}[0.5,1.5]$ compared against the deterministic step at $c_c = 3$ and the exact hard-core cutoff $c = 9$. \textbf{Center:} Log-log scaling of the speed reduction $c - \mu(c;1,1,1)$ in the depinned window ($P_{\mathrm{spine}} < 0.05$) versus Corollary~\ref{cor:speed} slopes $4/3$ and $2$. \textbf{Right:} Exact evaluation of Renlund's Eq.~(14)~\cite{renlund2011_hetero} via \texttt{scipy.special.jve} converging to the Airy--Olver prefactor $\ValRenlundAiryPrefactor$.}
+  \label{fig:speed}
+\end{figure}
+
+In the pure tetrahedral baseline ($c = \infty$), entropic path selection lowers the diagonal time constant far below the deterministic value $3$: we measure $\mu_\infty^{\mathrm{Exp}} = \ValMuInfExp$ and $\mu_\infty^{\mathrm{Unif}} = \ValMuInfUnif$. For $\operatorname{Exp}(1)$, rare small-weight tunnels keep $\phi_{\mathrm{oct}}(3.0) = \ValPhiOctExpCThree$ even at $c = c_c = 3$, whereas for $\operatorname{Uniform}[0.5,1.5]$ the exact hard-core condition $0.5\,c \ge 3\times 1.5$ ($c \ge 9$) yields $\phi_{\mathrm{oct}}(9.5) = \ValPhiOctUnifCNinefive$ identically. In the depinned small-$c$ window ($P_{\mathrm{spine}}(\ValMTransition) < 0.05$), log-log fits of $c - \mu(c;1,1,1)$ give slopes $\ValExpSpeedSlope$ for $\operatorname{Exp}(1)$ (theory $4/3 \approx 1.3333$) and $\ValUnifSpeedSlope$ for $\operatorname{Uniform}[0.5,1.5]$ (theory $2.0000$); at even smaller $c$ where $m_*(c) \gtrsim \ValMTransition$, finite-size pinning attenuates $c - \mu_{\ValMTransition}(c)$ below its asymptotic value. On Renlund's ladder, $\pi_0(10^{-5}) / 10^{-5/3} = \ValRenlundScaledTenmfive$ agrees with the analytical Airy--Olver limit $\ValRenlundAiryPrefactor$ to within $0.8\%$.
+
+\subsection{Wandering Diagnostics ($m_*$ vs.\ $\Delta_\perp$) and Limit-Shape Anisotropy}
+Figure~\ref{fig:scale_sep} (left) illustrates that exact spine loss ($P_{\mathrm{spine}} \to 0$) occurs well before large-scale transverse wandering develops in $\operatorname{Exp}(1)$ at $M = \ValMTransition$. At $c = 0.002$ ($P_{\mathrm{spine}}(\ValMTransition) = 0.750$), the effective fluctuation exponent is $\chi_{\mathrm{eff}} = \ValChiEffExpPinned$ (close to the 1D Gaussian value $0.50$) and transverse wandering is negligible ($\Delta_\perp \approx 0.14$). By $c = 0.015$, exact spine survival has already collapsed ($P_{\mathrm{spine}} = 0.018$, $\chi_{\mathrm{eff}} = \ValChiEffExpDepin$), yet the polymer remains confined to a narrow multifiber tube ($\Delta_\perp \approx 1.04$) and requires two further decades of $c$ for $\Delta_\perp(\ValMTransition)$ to expand smoothly toward the unconstrained baseline ($\xi_{\mathrm{eff}} = \ValXiEffExpInf$ at $c = \infty$). Because our pure tetrahedral baseline at $M = \ValMTransition$ yields $\chi_{\mathrm{eff}} = \ValChiEffExpInf$ (still pre-asymptotic relative to the $(2+1)$D KPZ value $\approx 0.241$), these runs do not directly measure an asymptotic KPZ crossover scale $m_{\mathrm{KPZ}}$, which remains an open finite-size question. In Figure~\ref{fig:scale_sep} (center and right), both triangular heatmaps on layer $n = \ValNLimitShape$ ($R = 120$) are plotted on the same color scale, directly showing how octahedral shortcuts at $c = 0.25$ lower arrival times near the center and sharpen the contours relative to the pure tetrahedral baseline ($c = \infty$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_scale_separation_and_limit_shape.pdf}
+  \caption{\textbf{Left:} Separation between exact spine survival $P_{\mathrm{spine}}(\ValMTransition)$, effective longitudinal exponent $\chi_{\mathrm{eff}}(16..\ValMTransition)$ (left axis), and transverse RMS wandering $\Delta_\perp(\ValMTransition)$ (right axis) across $c$ in $\operatorname{Exp}(1)$. \textbf{Center and Right:} Ensemble-averaged arrival time $\mathbb{E}[T(i,j,k)]/n$ on the full triangular layer $n = \ValNLimitShape$ ($R = 120$) at $c = 0.25$ versus the pure tetrahedral baseline $c = \infty$.}
+  \label{fig:scale_sep}
+\end{figure}
+
+\FloatBarrier
+% ============================================================================
+\section{Discussion, Limitations, and Open Problems}
+\label{sec:discussion}
+
+Our analysis establishes that on a translation-invariant lattice with homogeneous bulk shortcuts, spine pinning is strictly a finite-horizon phenomenon governed by the lower-tail exponent $\gamma$ of the transverse edges through $\theta(\gamma) = 2\gamma/(\gamma+2)$. Four methodological limitations must be stated transparently:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Finite-horizon pre-asymptotics in $\hat{\theta}_{\mathrm{emp}}$:} At $M \le \ValMMax$, subleading $O(m^{-1/2})$ terms (from the deterministic single-step octahedral saving $+c$ relative to $c\sqrt{m}$) and the $O(m^{-1})$ order-statistic barrier shift in $\operatorname{Uniform}[0.5,1.5]$ produce small systematic offsets between $\hat{\theta}_{\mathrm{emp}}$ and $2\gamma/(\gamma+2)$ (Table~\ref{tab:theta_hierarchy}). Larger lattice horizons ($M \ge 512$) would test whether any polylogarithmic factor is present.
+  \item \textbf{Finite-size speed-reduction slopes:} At $M = \ValMTransition$, the measured slopes $\ValExpSpeedSlope$ ($\gamma=1$) and $\ValUnifSpeedSlope$ ($\gamma=\infty$) slightly exceed the asymptotic lower-bound exponents $4/3$ and $2$ because $m_*(c)$ approaches $M$ at the left edge of the fit window.
+  \item \textbf{Pre-asymptotic $\chi_{\mathrm{eff}}$ in $(2+1)$D exponential FPP:} At $M = \ValMTransition$, our pure tetrahedral baseline yields $\chi_{\mathrm{eff}}(16..\ValMTransition) = \ValChiEffExpInf$ (with $\xi_{\mathrm{eff}} = \ValXiEffExpInf$), well below the asymptotic $(2+1)$D KPZ benchmark $\chi_{(2+1)\mathrm{D}} \approx 0.241$~\cite{marinari2000_kpz,alves2014_kpz,halpinhealy2015_kpz} due to well-known point-source finite-size corrections. We therefore report $\chi_{\mathrm{eff}}$ strictly as a finite-scale crossover diagnostic rather than a precision measurement of universal KPZ exponents.
+  \item \textbf{Open analytical problem:} Proving a matching \emph{lower bound} on $P_{\mathrm{spine}}(m, c)$ (showing $P_{\mathrm{spine}}(m,c) \to 1$ as $u_\gamma(c,m) \to 0$ up to polylogarithmic factors, Conjecture~\ref{conj:tightness}) requires controlling the union over all multi-hop detours with $n_{\mathrm{tet}} = 3k \ge 3$ and remains an open problem for future work.
+\end{enumerate}
+
+% ============================================================================
+\section*{Data and Code Availability}
+All exact arithmetic scripts, vectorized Monte Carlo engines, dual \texttt{unittest}/\texttt{pytest} suites, independent QA recalculation scripts, JSON/NPZ datasets, SHA-256 manifests, and LaTeX source files are openly archived at \url{https://github.com/jlcostumero/Octet-Tropical-KPZ} under CC-BY-4.0 / MIT.
+
+\section*{Declarations}
+\noindent\textbf{Funding and Conflicts of Interest.} Independent self-funded research with no external funding or competing financial interests. Released as an open-access preprint under CC-BY-4.0. \\
+\noindent\textbf{Verification and Tooling.} AI-assisted drafting and code-review workflows were audited via deterministic unit tests, exact arbitrary-precision verification, zero-shared-code independent recalculation, live CrossRef/DataCite DOI checks, and OEIS lookup; all reported metrics are injected algorithmically via \texttt{metrics\_macros.tex}.
+
+\FloatBarrier
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

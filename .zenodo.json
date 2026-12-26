@@ -1,0 +1,32 @@
+{
+  "title": "Lower-Tail Depinning Scaling, Tropical Shockwaves (c_c = 3), and (2+1)D Directed First-Passage Percolation on the Octet Truss",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Preprint, exact arithmetic verifiers, batched vectorized (2+1)D directed FPP Monte Carlo code, datasets, vector figures, and SHA-256 manifest for OP-2026-09. Establishes the lower-tail depinning upper bound P_spine(m,c) <= C * exp(-kappa * c^(2*gamma/(gamma+2)) * m) via edge-disjoint K-block decomposition (ruling out permanent spine pinning at any fixed c > 0 for every distribution of eta), the non-analytic speed reduction c - mu(c) >= kappa' * c^(2*(gamma+1)/(gamma+2)), an Airy-Olver turning-point expansion of Renlund's undirected 2-rail exponential ladder, and four-tail master-curve collapse across gamma in {1/2, 1, 2, inf}.",
+  "creators": [
+    {
+      "name": "Costumero Burgos, José Luis",
+      "affiliation": "Independent Researcher, Madrid, Spain",
+      "orcid": "0009-0009-6913-6954"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "first-passage percolation",
+    "lower-tail scaling",
+    "directed polymers",
+    "tropical semiring",
+    "Maslov dequantization",
+    "(2+1)D KPZ universality",
+    "Octet Truss"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25465861",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

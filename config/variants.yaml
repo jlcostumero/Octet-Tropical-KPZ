@@ -1,0 +1,51 @@
+# Parametrización canónica de familias de desorden y regímenes — OP-2026-09
+study_id: "OP-2026-09"
+parent_study: "OP-2026-01"
+rng_seed_pilot: 20260901
+rng_seed_production: 20260902
+
+deterministic_tropical:
+  c_values_exact: ["-1", "0", "3/2", "2", "5/2", "3", "7/2"]
+  grid_max_m_exact: 24
+  maslov_epsilons: [0.5, 0.25, 0.1, 0.05]
+
+stochastic_tail_families:
+  - id: "weibull_half"
+    gamma: 0.5
+    theta_theory: 0.4
+    u_exponent_m: 2.5
+    eta_law: "0.5 * Exp(1)^2"
+    x_law: "Exp(1)"
+    pilot_u_fixed: 3.0
+  - id: "exponential"
+    gamma: 1.0
+    theta_theory: 0.6666666666666666
+    u_exponent_m: 1.5
+    eta_law: "Exp(1)"
+    x_law: "Exp(1)"
+    pilot_u_fixed: 6.0
+  - id: "rayleigh"
+    gamma: 2.0
+    theta_theory: 1.0
+    u_exponent_m: 1.0
+    eta_law: "(2/sqrt(pi)) * sqrt(Exp(1))"
+    x_law: "Exp(1)"
+    pilot_u_fixed: 3.0
+  - id: "uniform_gapped"
+    gamma: "inf"
+    theta_theory: 2.0
+    u_exponent_m: 0.5
+    eta_law: "Uniform[0.5, 1.5]"
+    x_law: "Uniform[0.5, 1.5]"
+    pilot_u_fixed: 3.0
+
+baselines:
+  - id: "pure_tetrahedral_exp"
+    c: "inf"
+    eta_law: "Exp(1)"
+  - id: "pure_tetrahedral_uniform"
+    c: "inf"
+    eta_law: "Uniform[0.5, 1.5]"
+  - id: "renlund_ladder_2011"
+    gamma: 1.0
+    airy_prefactor_exact: "3^(1/3) * Gamma(2/3) / (2 * Gamma(1/3))"

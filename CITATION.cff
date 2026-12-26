@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, dataset, or preprint, please cite it as below."
+type: software
+title: "Lower-Tail Depinning Scaling, Tropical Shockwaves (c_c = 3), and (2+1)D Directed First-Passage Percolation on the Octet Truss"
+version: "1.0.0"
+date-released: "2026-12-26"
+license: CC-BY-4.0
+repository-code: "https://github.com/jlcostumero/Octet-Tropical-KPZ"
+authors:
+  - family-names: "Costumero Burgos"
+    given-names: "José Luis"
+    orcid: "https://orcid.org/0009-0009-6913-6954"
+    affiliation: "Independent Researcher, Madrid, Spain"
+keywords:
+  - "first-passage percolation"
+  - "lower-tail scaling"
+  - "directed polymers"
+  - "tropical geometry"
+  - "Maslov dequantization"
+  - "KPZ universality"
+  - "Octet Truss"
+references:
+  - type: article
+    title: "Critical Phase Transition, Franel Asymptotics, and Exact Lucas Modular Fractals of a Deformed 3D Pascal Pyramid"
+    authors:
+      - family-names: "Costumero Burgos"
+        given-names: "José Luis"
+    doi: "10.5281/zenodo.25465861"
+    year: 2026
